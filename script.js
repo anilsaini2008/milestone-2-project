@@ -459,7 +459,43 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     console.log("Navigation is working!");
-
 });
+// MY PROFILE FUNCTION
+(function () {
 
+    const btn = document.getElementById("profileBtn");
+    const panel = document.getElementById("profilePanel");
+    const overlay = document.getElementById("profileOverlay");
+    const closeBtn = document.getElementById("closeProfile");
 
+    if (!btn || !panel || !overlay || !closeBtn) {
+        console.log("Profile HTML elements missing!");
+        return;
+    }
+
+    function openProfile() {
+
+        // Update profile statistics
+        document.getElementById("profileWords").textContent =
+            document.getElementById("totalWords")?.textContent || "0";
+
+        document.getElementById("profileAttempts").textContent =
+            document.getElementById("totalAttempts")?.textContent || "0";
+
+        document.getElementById("profileAccuracy").textContent =
+            document.getElementById("accuracy")?.textContent || "0%";
+
+        overlay.classList.remove("hidden");
+        panel.classList.remove("translate-x-full");
+    }
+
+    function hideProfile() {
+        panel.classList.add("translate-x-full");
+        overlay.classList.add("hidden");
+    }
+
+    btn.addEventListener("click", openProfile);
+    closeBtn.addEventListener("click", hideProfile);
+    overlay.addEventListener("click", hideProfile);
+
+})();
