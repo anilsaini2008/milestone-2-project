@@ -385,4 +385,26 @@ quizOptions.addEventListener("click", function (event) {
 
     updateProgress();
 });
+startQuizBtn.addEventListener("click", startQuiz);
+// ==================================
+// TRACK PROGRESS
+// ==================================
+const totalWords = document.getElementById("totalWords");
+const totalAttempts = document.getElementById("totalAttempts");
+const accuracy = document.getElementById("accuracy");
+
+function updateProgress() {
+    totalWords.textContent = savedWords.length;
+    totalAttempts.textContent = quizStats.attempts;
+    const percentage = quizStats.attempts > 0
+        ? Math.round(
+            (quizStats.correct / quizStats.attempts) * 100
+        )
+        : 0;
+
+    accuracy.textContent = percentage + "%";
+}
+displayWords();
+updateProgress();
+
 
