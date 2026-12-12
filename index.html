@@ -14,7 +14,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="./script.js" defer></script>
-
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -306,7 +305,7 @@
 
 
                 <!-- Card 1 -->
-                <div id="my-words"
+                <div id="vocabulary-card"
                     class="group rounded-2xl border border-white/10 bg-[#151526] p-6 transition duration-300 hover:-translate-y-1 hover:border-purple-500/40 hover:shadow-xl hover:shadow-purple-900/10">
 
                     <div
@@ -335,7 +334,7 @@
 
                     </p>
 
-                    <a href="#word-section"
+                    <a href="#my-words"
                         class="inline-flex items-center gap-2 font-semibold text-purple-400 transition hover:text-purple-300 active:text-purple-500">
 
                         Explore Words
@@ -346,7 +345,7 @@
                     </a>
                 </div>
                 <!-- Card 2 -->
-                <div id="quiz"
+                <div id="quiz-card"
                     class="group rounded-2xl border border-white/10 bg-[#151526] p-6 transition duration-300 hover:-translate-y-1 hover:border-purple-500/40 hover:shadow-xl hover:shadow-purple-900/10">
 
                     <div
@@ -383,7 +382,7 @@
                     </a>
                 </div>
                 <!-- Card 3 -->
-                <div id="stats"
+                <div id="stats-card"
                     class="group rounded-2xl border border-white/10 bg-[#151526] p-6 transition duration-300 hover:-translate-y-1 hover:border-purple-500/40 hover:shadow-xl hover:shadow-purple-900/10 sm:col-span-2 lg:col-span-1">
 
                     <div
@@ -416,9 +415,75 @@
                     </a>
                 </div>
             </div>
+
+        </section>
+        <!-- BUILD VOCABULARY -->
+        <section id="my-words" class="mb-16 scroll-mt-24 hidden">
+            <h2 class="text-2xl font-bold text-white mb-2">
+                Build Vocabulary
+            </h2>
+            <p class="text-gray-400 mb-6">
+                Save and manage your favourite English words.
+            </p>
+
+            <div id="savedWordsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            </div>
         </section>
 
+        <!-- PRACTICE QUIZ -->
+        <section id="quiz" class="mb-16 scroll-mt-24 hidden">
+            <h2 class="text-2xl font-bold text-white mb-2">
+                Practice Quiz
+            </h2>
+            <p class="text-gray-400 mb-6">
+                Test your vocabulary knowledge.
+            </p>
 
+            <div class="bg-[#151526] border border-white/10 rounded-2xl p-6">
+                <p id="quizQuestion" class="text-white text-lg mb-5">
+                    Click Start Quiz to begin.
+                </p>
+
+                <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                </div>
+
+                <p id="quizFeedback" class="mt-4 text-sm"></p>
+
+                <button id="startQuizBtn"
+                    class="mt-5 bg-purple-600 hover:bg-purple-700 active:scale-95 text-white px-6 py-3 rounded-xl">
+                    Start Quiz
+                </button>
+            </div>
+        </section>
+
+        <!-- TRACK PROGRESS -->
+        <section id="stats" class="mb-16 scroll-mt-24 hidden">
+            <h2 class="text-2xl font-bold text-white mb-2">
+                Track Progress
+            </h2>
+            <p class="text-gray-400 mb-6">
+                Check your learning progress.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+                <div class="bg-[#151526] p-6 rounded-2xl border border-white/10">
+                    <p class="text-gray-400">Saved Words</p>
+                    <h3 id="totalWords" class="text-3xl font-bold text-white mt-2">0</h3>
+                </div>
+
+                <div class="bg-[#151526] p-6 rounded-2xl border border-white/10">
+                    <p class="text-gray-400">Quiz Attempts</p>
+                    <h3 id="totalAttempts" class="text-3xl font-bold text-white mt-2">0</h3>
+                </div>
+
+                <div class="bg-[#151526] p-6 rounded-2xl border border-white/10">
+                    <p class="text-gray-400">Accuracy</p>
+                    <h3 id="accuracy" class="text-3xl font-bold text-white mt-2">0%</h3>
+                </div>
+
+            </div>
+        </section>
     </main>
     <footer class="border-t border-white/10 bg-[#111122]">
 

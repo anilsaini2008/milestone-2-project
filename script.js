@@ -408,3 +408,58 @@ displayWords();
 updateProgress();
 
 
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const vocabularySection = document.getElementById("my-words");
+    const quizSection = document.getElementById("quiz");
+    const statsSection = document.getElementById("stats");
+
+    // Hide all three sections
+    function hideAllSections() {
+        vocabularySection.classList.add("hidden");
+        quizSection.classList.add("hidden");
+        statsSection.classList.add("hidden");
+    }
+
+    // Show selected section
+    function showSection(section) {
+        hideAllSections();
+
+        section.classList.remove("hidden");
+
+        section.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+
+    // Explore Words
+    document.querySelectorAll('a[href="#my-words"]').forEach(function (link) {
+        link.addEventListener("click", function (event) {
+            event.preventDefault();
+            showSection(vocabularySection);
+        });
+    });
+
+    // Start Quiz
+    document.querySelectorAll('a[href="#quiz"]').forEach(function (link) {
+        link.addEventListener("click", function (event) {
+            event.preventDefault();
+            showSection(quizSection);
+        });
+    });
+
+    // View Progress
+    document.querySelectorAll('a[href="#stats"]').forEach(function (link) {
+        link.addEventListener("click", function (event) {
+            event.preventDefault();
+            showSection(statsSection);
+        });
+    });
+
+    console.log("Navigation is working!");
+
+});
+
+
